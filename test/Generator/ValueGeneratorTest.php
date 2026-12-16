@@ -384,6 +384,27 @@ EOS;
         self::assertNotEquals($valueGenerator1->generate(), $valueGenerator2->generate());
     }
 
+    #[DataProvider('floatValues')]
+    public function testFloatsSurviveGeneration(float $value, string $expected): void
+    {
+        $generated = (new ValueGenerator($value))->generate();
+
+        self::assertSame($expected, $generated);
+        self::assertSame($value, (float) $generated);
+    }
+
+    /** @return array<string, array{float, string}> */
+    public static function floatValues(): array
+    {
+        return [
+            'more than 14 significant digits' => [0.1 + 0.2, '0.30000000000000004'],
+            'repeating decimal'               => [1 / 3, '0.3333333333333333'],
+            'whole number stays a float'      => [1.0, '1.0'],
+            'negative zero'                   => [-0.0, '-0.0'],
+            'fraction'                        => [1.5, '1.5'],
+        ];
+    }
+
     public function testPropertyDefaultValueCanHandleEnums(): void
     {
         $valueGenerator1 = new ValueGenerator(

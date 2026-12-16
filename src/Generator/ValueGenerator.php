@@ -19,12 +19,14 @@ use function gettype;
 use function implode;
 use function in_array;
 use function is_array;
+use function is_float;
 use function is_int;
 use function is_object;
 use function max;
 use function sprintf;
 use function str_contains;
 use function str_repeat;
+use function var_export;
 
 class ValueGenerator extends AbstractGenerator implements Stringable
 {
@@ -395,6 +397,10 @@ class ValueGenerator extends AbstractGenerator implements Stringable
             case self::TYPE_FLOAT:
             case self::TYPE_DOUBLE:
             case self::TYPE_CONSTANT:
+                if (is_float($value)) {
+                    $value = var_export($value, true);
+                }
+
                 $output .= $value;
                 break;
             case self::TYPE_ARRAY:
